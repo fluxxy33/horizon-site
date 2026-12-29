@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { addDays, perDay, type CreatorMod, type Downloads } from "@/components/creators";
+import { addDays, daysSinceFirst, perDay, type CreatorMod, type Downloads } from "@/components/creators";
 import { KIND_NAMES } from "@/components/mods-logic";
 import { ModIcon } from "@/components/mods-ui";
 import { niceMax, Tile } from "@/components/players-stats";
@@ -181,9 +181,11 @@ export function CreatorCharts({ login, mods, downloads, rank, rankNote }: { logi
   // Each project's gains are taken before they are added up: one project's deleted release can't hide another's downloads.
   const shown = history ? Object.entries(history.totals).flatMap(([id, t]) => (!only || id === only ? [t] : [])) : [];
   const add = (lists: number[][], length: number) => Array.from({ length }, (_, i) => sum(lists.map((l) => l[i])));
-  const span = RANGES.find(([r]) => r === range)![1];
-  const gains = add(shown.map(perDay), Math.max(0, days - 1)).slice(-Math.min(span, days));
-  const totals = add(shown, days).slice(-Math.min(span, days));
+  const everyTotal = add(shown, days);
+  // "All" starts with these projects' first download, not on the day the site began to count.
+  const span = Math.min(RANGES.find(([r]) => r === range)![1], range === "All" ? daysSinceFirst(everyTotal) : days);
+  const gains = add(shown.map(perDay), Math.max(0, days - 1)).slice(-span);
+  const totals = everyTotal.slice(-span);
   const last = history ? addDays(history.from, days - 1) : "";
   const back = (n: number) => addDays(last, 1 - n);
   const points =

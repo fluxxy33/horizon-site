@@ -70,3 +70,6 @@ export function everyDay(samples: Sample[], from: string, to: string): Downloads
 
 /** Downloads made each day after the first; a total that fell (a deleted release) is no download. */
 export const perDay = (totals: number[]) => totals.slice(1).map((n, i) => Math.max(0, n - totals[i]));
+
+/** How many days the totals cover from their first download on; all of them when there is none yet. */
+export const daysSinceFirst = (totals: number[]) => totals.length - Math.max(0, totals.findIndex((n) => n > 0));

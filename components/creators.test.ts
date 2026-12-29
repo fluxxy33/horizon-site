@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { everyDay, perDay, rankCreators } from "./creators.ts";
+import { daysSinceFirst, everyDay, perDay, rankCreators } from "./creators.ts";
 import { openDownloads, readDownloads, recordDownloads } from "./mod-downloads.ts";
 import type { ModProject } from "./mods-logic.ts";
 
@@ -60,6 +60,12 @@ test("a day the counter missed shares what came in around it, and a project list
 
 test("a total that falls when a release is deleted is no download", () => {
   assert.deepEqual(perDay([50, 60, 20, 25]), [10, 0, 5]);
+});
+
+test("everything shown starts with the first download", () => {
+  assert.equal(daysSinceFirst([0, 0, 0, 4, 4, 9]), 3);
+  assert.equal(daysSinceFirst([7, 8]), 2);
+  assert.equal(daysSinceFirst([0, 0]), 2);
 });
 
 test("the counter keeps a day's last totals under the day the index was made", () => {
