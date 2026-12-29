@@ -74,8 +74,8 @@ export function ApplyForm() {
         <p className="text-lg leading-relaxed text-white/75">
           Sent, thank you. The members who vote on it will read it over the next few days; Kira DMs you the answer on Discord.
         </p>
-        <Link href="/hub" className={SECONDARY}>
-          Back to the hub
+        <Link href="/people" className={SECONDARY}>
+          Meet the team
         </Link>
       </div>
     );
@@ -119,7 +119,7 @@ export function ApplyForm() {
             </Field>
           ))}
           <p className="text-[13px] leading-relaxed text-white/50">
-            Only the members who vote on applications for this role and Ludovic read it. Your answers are deleted 90 days after the decision (
+            Staff who review applications for this role can read your answers. The council may also review them if a vote goes to the council. Your answers are deleted 90 days after the decision (
             <Link href="/privacy" className={LINK}>
               privacy
             </Link>

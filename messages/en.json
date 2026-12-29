@@ -12,7 +12,6 @@
     "nav": {
       "about": "About",
       "smp": "SMP",
-      "hub": "Hub",
       "benchmarks": "Benchmarks",
       "mods": "Mods",
       "releases": "Releases",
@@ -34,7 +33,7 @@
     "licencesTitle": "Licences",
     "licences": "Horizon's original work is under the <lgpl>GNU LGPL, version 3 or later</lgpl> (code merged before the move from MIT stays available under the <mit>MIT licence</mit>). The fonts are Geist, Geist Mono and Bricolage Grotesque, under the <ofl>SIL Open Font License</ofl>. Every asset on this site is listed in LEGAL.md.",
     "privacyTitle": "Privacy",
-    "privacy": "This site sets no cookies, has no analytics or trackers and loads nothing from third parties except GitHub. When you open a release, the server keeps a one-way hash of your IP address so that release counts each visitor once; the address itself is never stored. To show the latest releases, patch notes, links and contributors, your browser asks api.github.com and raw.githubusercontent.com for them, and avatars.githubusercontent.com for the contributors' pictures; <github>GitHub's privacy statement</github> covers those requests. The launcher sends nothing unless you allow it: <telemetry>what it can send, and how to delete it</telemetry>.",
+    "privacy": "The site counts release views using a one-way hash of your IP address. Signing in sets a session cookie. <github>GitHub’s privacy statement</github> covers requests to GitHub. See <telemetry>what the game shares by default and how to change it</telemetry>.",
     "legal": {
       "privacy": "Privacy policy",
       "terms": "Terms of sale",
@@ -42,7 +41,10 @@
       "codeSigning": "Code signing policy",
       "shop": "Shop"
     },
-    "madeInRust": "Made in the open, in Rust."
+    "madeInRust": "Made in the open, in Rust.",
+    "people": "Who runs Horizon",
+    "contribute": "Contribute",
+    "report": "Report a bug"
   },
   "notFound": {
     "title": "Nothing",
@@ -64,14 +66,6 @@
       "downloadsTitle": "Downloads of the launcher from GitHub, all versions, updates included",
       "downloads": "<n>{n}</n> downloads"
     },
-    "frameRate": {
-      "eyebrow": "Benchmarks",
-      "title": "<accent>{ratio}×</accent> the frame rate.",
-      "lead": "Average frames per second in vanilla 26.3 with no mods installed.",
-      "standard": "Standard launcher",
-      "sliderLabel": "Standard launcher frame rate",
-      "hint": "Drag the standard launcher bar to try your own frame rate. Results vary with hardware."
-    },
     "about": {
       "eyebrow": "What it is",
       "title": "Same inputs, identical outputs.",
@@ -81,7 +75,7 @@
       "points": {
         "copy": {
           "title": "Your own copy",
-          "body": "Install Java Edition with the official launcher and play {mcVersion} once. Horizon builds its resources from those files on your machine, and never downloads or shares game files."
+          "body": "Sign in with a Microsoft account that owns Java Edition. Horizon can reuse a {mcVersion} installation or download the files it needs from Mojang."
         },
         "native": {
           "title": "Native on three platforms",
@@ -98,7 +92,7 @@
       "eyebrow": "Official Horizon SMP",
       "version": "Minecraft {mcVersion}",
       "title": "Play on our community survival server.",
-      "lead": "Our SMP runs on Horizon's own Rust server. Anyone can join with Horizon or any Minecraft: Java Edition {mcVersion} client, with no mods required.",
+      "lead": "Our SMP runs on Horizon's own Rust server. Anyone can join with Horizon or any Minecraft: Java Edition 26.3 or {mcVersion} client, with no mods required.",
       "featuresLabel": "SMP server features",
       "features": {
         "survival": "Survival",
@@ -106,12 +100,13 @@
         "claims": "Land claims",
         "auction": "Auction house"
       },
-      "addressLabel": "Server address · Java Edition {mcVersion}",
+      "addressLabel": "Server address · Java Edition 26.3 or {mcVersion}",
       "copy": "Copy server IP {address}",
       "copyShort": "Copy IP",
       "copied": "Copied!",
       "copiedAnnouncement": "Copied {address} to clipboard",
-      "selected": "Selected: press Ctrl+C to copy"
+      "selected": "Selected: press Ctrl+C to copy",
+      "market": "Market prices"
     },
     "sponsor": {
       "title": "Your Minecraft<br/>Server, <accent>24/7 Online.</accent>",
@@ -147,7 +142,7 @@
     },
     "gallery": {
       "eyebrow": "Drawn by",
-      "title": "The same game you love, <accent>6× faster.</accent>",
+      "title": "From the Nether to <accent>the ocean.</accent>",
       "lead": "Every frame here was rendered by Horizon, with vanilla's block models, lighting, sky and fog.",
       "shots": {
         "nether": "A piglin with a golden sword in a crimson forest above a sea of lava in the Nether",
@@ -171,80 +166,6 @@
       "teamMember": "Horizon Team",
       "prsLabel": "PRs",
       "reviewsLabel": "reviews"
-    },
-    "parity": {
-      "harnesses": "differential harnesses when we started: each drives the same inputs through Horizon and through the vanilla client and server, and compares what comes out.",
-      "title": "Where the project started.",
-      "lead": "Below is the project's first audit of each subsystem: what its harnesses compared then, and how much of it they covered. It is not a parity claim: players still find differences, and parity work on 26.3 continues, redstone first.",
-      "audited": "Audited <date/><dot/>players still find differences: <link>the open reports</link>",
-      "passed": "Passed its harnesses",
-      "scored": "Scored {score}: {label}",
-      "scaleTitle": "Each subsystem scored",
-      "scale": {
-        "0": "absent",
-        "0.25": "started",
-        "0.5": "playable, major features missing",
-        "0.75": "mostly complete",
-        "1": "its harnesses cover it and pass"
-      },
-      "subsystems": {
-        "loop": {
-          "name": "Window, input and game loop",
-          "detail": "The game loop, options, camera, auto-jump, toggle sprint/sneak, local input and the frame limiter match vanilla."
-        },
-        "assets": {
-          "name": "Assets and resources",
-          "detail": "Item models match vanilla over 196,290 stacks and the client draws every item through them; the resource pack screen matches vanilla's drawing over 3,000 sessions of clicks, scrolling and searching, its incompatibility confirmation included."
-        },
-        "network": {
-          "name": "Network protocol and multiplayer",
-          "detail": "Joins vanilla servers; the dedicated server (--dedicated) matches vanilla's files, status ping, login, configuration, play, chunks, chat, recipes, advancements and command tree, a client built from vanilla's packet code joins it, Horizon joins a vanilla server, and LAN discovery matches over 462 cases (offline mode only)."
-        },
-        "chunks": {
-          "name": "Chunk storage and palettes",
-          "detail": "Client and saves share paletted containers, identical to vanilla over 266 scenarios."
-        },
-        "meshing": {
-          "name": "Section meshing",
-          "detail": "112 scenes and over a million quads identical to vanilla."
-        },
-        "rendering": {
-          "name": "Rendering",
-          "detail": "Entity models, block entity renderers (407 cases, End portals, gateways and the loom's banner preview included) and their animations (296 cases, End gateway beams included), the HUD overlays (2,200 states), the recipe book (600 states), the player list, subtitles and the world border match vanilla."
-        },
-        "lighting": {
-          "name": "Lighting",
-          "detail": "Saved and relit light matches vanilla, slabs and stairs included."
-        },
-        "worldgen": {
-          "name": "World generation",
-          "detail": "2,352 whole chunks over 225 structure sites, in all three dimensions, identical to vanilla."
-        },
-        "saves": {
-          "name": "Region files and saves",
-          "detail": "Saves round-trip with vanilla, and worlds from 1.8 to 26.3 upgrade as vanilla's DataFixers do, superflat worlds included; old options.txt and hotbar.nbt files are upgraded too."
-        },
-        "entities": {
-          "name": "Entities and physics",
-          "detail": "Attributes, dimensions, death loot, spawn rules, natural spawning (15,500 cases), raids and patrols (1,900 cases), spawned mobs' gear, enchantments and state (finalizeSpawn, 24,000 cases) and mob AI (92 scenarios: villager breeding and gossip, the warden, ghastlings and copper golems included) match vanilla."
-        },
-        "inventory": {
-          "name": "Interaction and inventory",
-          "detail": "Menu clicks match over 8,000 click sequences, the loom and the crafter included; recipe book placement (6,000 cases), its buttons (1,200), the saved book (1,500) and the loom and crafter screens (1,600) match vanilla."
-        },
-        "menus": {
-          "name": "Menus, HUD and chat",
-          "detail": "Every command runs as vanilla (758 commands over 39,685 parsed inputs), scoreboards and teams match (81,000 operations), the player list matches over 872,000 draw calls with heads drawn from players' skins (authlib's textures, SkinManager's lookup, legacy skin conversion), and the chat matches focused and scrolled; the resource pack screen (selection over 4,000 cases, drawing and its incompatibility confirmation over 3,000 sessions) and the chat input with its command suggestions, usage lines, Tab completion and history (3,000 sessions on vanilla's client command tree) match vanilla."
-        },
-        "audio": {
-          "name": "Audio",
-          "detail": "The sound engine, sound events, music, situational music, ambience and subtitles match vanilla."
-        },
-        "blocks": {
-          "name": "Block behaviours and ticking",
-          "detail": "Block updates, random ticks, redstone, dispensers (6,000 cases), crafters (4,000 crafts), block entity removal (containers spill, 4,000 cases), copper golem chest sorting and the sculk family (435 scenarios: shrieker warnings and warden summoning included) match vanilla."
-        }
-      }
     }
   },
   "releases": {
@@ -323,7 +244,7 @@
     },
     "losses": {
       "title": "Where Java Edition is still faster",
-      "intro": "Every case in these runs where the original game did better. Steadier frames at long render distances is on the <link>roadmap</link> as work being done now.",
+      "intro": "Every case in these runs where the original game did better.",
       "where": "{machine}, render distance {rd}",
       "java": "Java Edition {value}",
       "horizon": "Horizon {value}"
@@ -685,13 +606,13 @@
   "stats": {
     "meta": {
       "title": "Horizon player count: how many play right now",
-      "description": "How many people play Horizon right now, its peaks and its history, from the anonymous ping every running game sends."
+      "description": "Current and historical player counts from games with the anonymous ping enabled."
     },
     "kicker": "Players",
     "kickerLive": "Live, every minute",
     "titleA": "Who plays Horizon",
     "titleB": "right now.",
-    "lead": "Every running game sends an anonymous “I'm playing” ping once a minute: no account, no address, nothing you do in the game (<link>what it holds</link>). The count below is exact, and the history keeps only totals.",
+    "lead": "By default, the game sends an anonymous ping every minute. You can turn it off in the launcher. See <link>what the ping contains</link>. The history keeps only totals.",
     "live": {
       "ranges": {
         "24h": "24 hours",
